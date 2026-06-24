@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 PHP
+
 (() => {
   const REFRESH_INTERVAL_MS = 30_000;
   const CLICK_IMMEDIATELY = false;
@@ -65,16 +68,23 @@
   }
 
   function getSearchText(element) {
-    return [
+    const searchParts = [
       element.getAttribute("aria-label"),
       element.getAttribute("title"),
       element.getAttribute("data-testid"),
       element.innerText,
       element.textContent,
-    ]
-      .filter(Boolean)
-      .join(" ")
-      .toLowerCase();
+    ];
+
+    element.querySelectorAll("[aria-label], [title], [data-testid]").forEach((child) => {
+      searchParts.push(
+        child.getAttribute("aria-label"),
+        child.getAttribute("title"),
+        child.getAttribute("data-testid"),
+      );
+    });
+
+    return searchParts.filter(Boolean).join(" ").toLowerCase();
   }
 
   function hasRefreshText(element) {
